@@ -1,0 +1,13 @@
+{
+    "url": "https://cad.onshape.com/documents/1454b745d53d2c8fc538aea1/w/5c90771082014a86298db1c9/e/d40dbd11788fd652c47fc56b",
+    "output_format": "mujoco",
+
+    "joint_properties": {
+        "robstride05_wheel_1": {
+            "type": "motor"
+        },
+        "robstride05_wheel_2": {
+            "type": "motor"
+        }
+    }
+}

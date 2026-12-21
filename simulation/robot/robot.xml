@@ -1,0 +1,101 @@
+<?xml version="1.0" ?>
+<!-- Generated using onshape-to-robot -->
+<!-- Onshape https://cad.onshape.com/documents/1454b745d53d2c8fc538aea1/w/5c90771082014a86298db1c9/e/d40dbd11788fd652c47fc56b -->
+<mujoco model="robot">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <default>
+    <default class="robot">
+      <joint frictionloss="0.1" armature="0.005"/>
+      <position kp="50" dampratio="1"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+  </default>
+  <worldbody>
+    <!-- Link actuatorbody -->
+    <body name="actuatorbody" pos="0 0 0" quat="1 0 0 0" childclass="robot">
+      <freejoint name="actuatorbody_freejoint"/>
+      <inertial pos="-0 0 0.156701" mass="1.20705" fullinertia="0.00416456 0.00565578 0.00208123 1.11338e-06 0 0"/>
+      <!-- Part battery -->
+      <geom type="mesh" class="visual" pos="-0 0.027559 0.212884" quat="0.707107 0.707107 -0 0" mesh="battery" material="battery_material"/>
+      <geom type="mesh" class="collision" pos="-0 0.027559 0.212884" quat="0.707107 0.707107 -0 0" mesh="battery" material="battery_material"/>
+      <!-- Part body -->
+      <geom type="mesh" class="visual" pos="0 0 0.127" quat="1 0 0 0" mesh="body" material="body_material"/>
+      <geom type="mesh" class="collision" pos="0 0 0.127" quat="1 0 0 0" mesh="body" material="body_material"/>
+      <!-- Part shelf -->
+      <geom type="mesh" class="visual" pos="0 -0 0.127" quat="1 0 0 0" mesh="shelf" material="shelf_material"/>
+      <geom type="mesh" class="collision" pos="0 -0 0.127" quat="1 0 0 0" mesh="shelf" material="shelf_material"/>
+      <!-- Part r__motor_support_bracket -->
+      <geom type="mesh" class="visual" pos="-0.025 -0 0.099" quat="1 0 0 0" mesh="r__motor_support_bracket" material="r__motor_support_bracket_material"/>
+      <geom type="mesh" class="collision" pos="-0.025 -0 0.099" quat="1 0 0 0" mesh="r__motor_support_bracket" material="r__motor_support_bracket_material"/>
+      <!-- Part l__motor_support_bracket -->
+      <geom type="mesh" class="visual" pos="-0.065 0 0.099" quat="1 0 0 0" mesh="l__motor_support_bracket" material="l__motor_support_bracket_material"/>
+      <geom type="mesh" class="collision" pos="-0.065 0 0.099" quat="1 0 0 0" mesh="l__motor_support_bracket" material="l__motor_support_bracket_material"/>
+      <!-- Part actuatorbody -->
+      <geom type="mesh" class="visual" pos="-0.0185 0 0.099" quat="0.13795 -0.69352 -0.13795 0.69352" mesh="actuatorbody" material="actuatorbody_material"/>
+      <geom type="mesh" class="collision" pos="-0.0185 0 0.099" quat="0.13795 -0.69352 -0.13795 0.69352" mesh="actuatorbody" material="actuatorbody_material"/>
+      <!-- Part actuatorbody_2 -->
+      <geom type="mesh" class="visual" pos="0.0185 -0 0.099" quat="0.69352 -0.13795 0.69352 -0.13795" mesh="actuatorbody" material="actuatorbody_material"/>
+      <geom type="mesh" class="collision" pos="0.0185 -0 0.099" quat="0.69352 -0.13795 0.69352 -0.13795" mesh="actuatorbody" material="actuatorbody_material"/>
+      <!-- Link actuatorrotate -->
+      <body name="actuatorrotate" pos="0.0607 -0 0.099" quat="0.615458 0.348155 -0.615458 -0.348155">
+        <!-- Joint from actuatorbody to actuatorrotate -->
+        <joint axis="0 0 1" name="robstride05_wheel_1" type="hinge"/>
+        <inertial pos="-0 -0 -0.0240364" mass="0.747264" fullinertia="0.00122826 0.00122826 0.00233711 0 -0 -0"/>
+        <!-- Part wheel -->
+        <geom type="mesh" class="visual" pos="-0 -0 -0.0018" quat="0.183013 -0.683013 0.183013 0.683013" mesh="wheel" material="wheel_material"/>
+        <geom type="mesh" class="collision" pos="-0 -0 -0.0018" quat="0.183013 -0.683013 0.183013 0.683013" mesh="wheel" material="wheel_material"/>
+        <!-- Part tire -->
+        <geom type="mesh" class="visual" pos="-0 -0 -0.0093" quat="0.183013 -0.683013 0.183013 0.683013" mesh="tire" material="tire_material"/>
+        <geom type="mesh" class="collision" pos="-0 -0 -0.0093" quat="0.183013 -0.683013 0.183013 0.683013" mesh="tire" material="tire_material"/>
+        <!-- Part actuatorrotate -->
+        <geom type="mesh" class="visual" pos="0 0 0.0422" quat="0 1 0 0" mesh="actuatorrotate" material="actuatorrotate_material"/>
+        <geom type="mesh" class="collision" pos="0 0 0.0422" quat="0 1 0 0" mesh="actuatorrotate" material="actuatorrotate_material"/>
+      </body>
+      <!-- Link actuatorrotate_2 -->
+      <body name="actuatorrotate_2" pos="-0.0607 0 0.099" quat="0.351187 0.613733 0.351187 0.613733">
+        <!-- Joint from actuatorbody to actuatorrotate_2 -->
+        <joint axis="0 0 1" name="robstride05_wheel_2" type="hinge"/>
+        <inertial pos="-0 0 -0.0240364" mass="0.747264" fullinertia="0.00122826 0.00122826 0.00233711 0 0 0"/>
+        <!-- Part tire_2 -->
+        <geom type="mesh" class="visual" pos="-0 0 -0.0393" quat="0.683013 -0.183013 -0.683013 -0.183013" mesh="tire" material="tire_material"/>
+        <geom type="mesh" class="collision" pos="-0 0 -0.0393" quat="0.683013 -0.183013 -0.683013 -0.183013" mesh="tire" material="tire_material"/>
+        <!-- Part wheel_2 -->
+        <geom type="mesh" class="visual" pos="0 0 -0.0018" quat="0.183013 -0.683013 0.183013 0.683013" mesh="wheel" material="wheel_material"/>
+        <geom type="mesh" class="collision" pos="0 0 -0.0018" quat="0.183013 -0.683013 0.183013 0.683013" mesh="wheel" material="wheel_material"/>
+        <!-- Part actuatorrotate_2 -->
+        <geom type="mesh" class="visual" pos="-0 0 0.0422" quat="0 1 0 0" mesh="actuatorrotate" material="actuatorrotate_material"/>
+        <geom type="mesh" class="collision" pos="-0 0 0.0422" quat="0 1 0 0" mesh="actuatorrotate" material="actuatorrotate_material"/>
+      </body>
+    </body>
+  </worldbody>
+  <asset>
+    <mesh file="battery.stl"/>
+    <mesh file="body.stl"/>
+    <mesh file="shelf.stl"/>
+    <mesh file="r__motor_support_bracket.stl"/>
+    <mesh file="l__motor_support_bracket.stl"/>
+    <mesh file="actuatorbody.stl"/>
+    <mesh file="wheel.stl"/>
+    <mesh file="tire.stl"/>
+    <mesh file="actuatorrotate.stl"/>
+    <material name="battery_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="body_material" rgba="0.4 0.4 0.4 1"/>
+    <material name="shelf_material" rgba="0.4 0.4 0.4 1"/>
+    <material name="r__motor_support_bracket_material" rgba="0.4 0.4 0.4 1"/>
+    <material name="l__motor_support_bracket_material" rgba="0.4 0.4 0.4 1"/>
+    <material name="actuatorbody_material" rgba="0.301961 0.301961 0.301961 1"/>
+    <material name="wheel_material" rgba="0.4 0.4 0.4 1"/>
+    <material name="tire_material" rgba="0.972549 0.529412 0.00392157 1"/>
+    <material name="actuatorrotate_material" rgba="0.792157 0.819608 0.933333 1"/>
+  </asset>
+  <actuator>
+    <motor class="robot" name="robstride05_wheel_1" joint="robstride05_wheel_1"/>
+    <motor class="robot" name="robstride05_wheel_2" joint="robstride05_wheel_2"/>
+  </actuator>
+  <equality/>
+</mujoco>

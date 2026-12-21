@@ -1,0 +1,13 @@
+{
+    "configuration": "default",
+    "documentId": "1454b745d53d2c8fc538aea1",
+    "documentMicroversion": "6444e221824879f95e07b413",
+    "elementId": "1e7e5b188de2eaf852b218de",
+    "fullConfiguration": "default",
+    "id": "MCgYSDK+ytogUHfEv",
+    "isStandardContent": false,
+    "name": "ActuatorRotate <1>",
+    "partId": "JKL",
+    "suppressed": false,
+    "type": "Part"
+}
