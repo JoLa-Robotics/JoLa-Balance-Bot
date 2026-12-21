@@ -1,4 +1,4 @@
 import mujoco
-import mujoco.viewer as viewer
+import mujoco.viewer
 
-viewer.launch()
+mujoco.viewer.launch()
