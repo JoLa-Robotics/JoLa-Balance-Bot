@@ -9,5 +9,6 @@
         "robstride05_wheel_2": {
             "type": "motor"
         }
-    }
+    },
+    "additional_xml": "sensors.xml"
 }
