@@ -1,7 +1,10 @@
+# this file executes the simulation
+
 import mujoco
 import mujoco.viewer
 import math
 import time
+import numpy as np
 
 from controller import BalanceController
 
@@ -29,13 +32,16 @@ def key_callback(keycode):
         controller.velocity_setpoint += math.radians(10)
     else:
         return
+    
+    # -max_tilt <= setpoint <= max_tilt
+    controller.velocity_setpoint = np.clip (
+        controller.velocity_setpoint, -controller.max_tilt, controller.max_tilt
+    )
 
-    controller.velocity_setpoint = max(-controller.max_tilt,
-                        min(controller.max_tilt, controller.velocity_setpoint))
-
+    # prints setpoint in degrees to one decimal point (:.nf for n decimal points)
     print(f"Setpoint: {math.degrees(controller.velocity_setpoint):.1f}")
 
-# launch viewer
+# launch viewer from Mujoco python documentation mujoco.readthedocs.io/en/stable/python.html#passive-viewer
 with mujoco.viewer.launch_passive(model, data, key_callback=key_callback) as viewer:
     while viewer.is_running():
         step_start = time.perf_counter()

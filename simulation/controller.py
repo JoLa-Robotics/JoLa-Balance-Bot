@@ -1,3 +1,5 @@
+# contains all the PID and controller data
+
 import math
 import numpy as np
 
@@ -54,6 +56,7 @@ class BalanceController:
         self.balance_integral += error * dt
         self.balance_integral = np.clip(
             self.balance_integral, -1.0, 1.0
+            # anti-windup
         )
 
         output = (
@@ -66,7 +69,7 @@ class BalanceController:
             output, -self.max_torque, self.max_torque
         )
 
-
+    # rewrite for easier understanding 
     def control_callback(self, model, data):
 
         dt = model.opt.timestep
