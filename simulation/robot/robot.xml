@@ -15,6 +15,13 @@
       </default>
     </default>
   </default>
+  <!-- Additional sensors.xml -->
+  <sensor>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_accel" site="imu"/>
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <velocimeter name="imu_vel" site="imu"/>
+  </sensor>
   <worldbody>
     <!-- Link actuatorbody -->
     <body name="actuatorbody" pos="0 0 0" quat="1 0 0 0" childclass="robot">
@@ -41,11 +48,13 @@
       <!-- Part actuatorbody_2 -->
       <geom type="mesh" class="visual" pos="0.0185 -0 0.099" quat="0.69352 -0.13795 0.69352 -0.13795" mesh="actuatorbody" material="actuatorbody_material"/>
       <geom type="mesh" class="collision" pos="0.0185 -0 0.099" quat="0.69352 -0.13795 0.69352 -0.13795" mesh="actuatorbody" material="actuatorbody_material"/>
+      <!-- Frame imu -->
+      <site group="3" name="imu" pos="0 -0 0.132" quat="1 0 0 0"/>
       <!-- Link actuatorrotate -->
       <body name="actuatorrotate" pos="0.0607 -0 0.099" quat="0.615458 0.348155 -0.615458 -0.348155">
         <!-- Joint from actuatorbody to actuatorrotate -->
         <joint axis="0 0 1" name="robstride05_wheel_1" type="hinge"/>
-        <inertial pos="-0 -0 -0.0240364" mass="0.747264" fullinertia="0.00122826 0.00122826 0.00233711 0 -0 -0"/>
+        <inertial pos="-9.17946e-05 -1.90476e-06 -0.0239383" mass="0.544595" fullinertia="0.000661237 0.000664124 0.00123656 -5.9925e-08 -1.8083e-08 -3.75e-10"/>
         <!-- Part wheel -->
         <geom type="mesh" class="visual" pos="-0 -0 -0.0018" quat="0.183013 -0.683013 0.183013 0.683013" mesh="wheel" material="wheel_material"/>
         <geom type="mesh" class="collision" pos="-0 -0 -0.0018" quat="0.183013 -0.683013 0.183013 0.683013" mesh="wheel" material="wheel_material"/>
@@ -60,7 +69,7 @@
       <body name="actuatorrotate_2" pos="-0.0607 0 0.099" quat="0.351187 0.613733 0.351187 0.613733">
         <!-- Joint from actuatorbody to actuatorrotate_2 -->
         <joint axis="0 0 1" name="robstride05_wheel_2" type="hinge"/>
-        <inertial pos="-0 0 -0.0240364" mass="0.747264" fullinertia="0.00122826 0.00122826 0.00233711 0 0 0"/>
+        <inertial pos="-4.42477e-05 8.04488e-05 -0.0239383" mass="0.544595" fullinertia="0.000663454 0.000661907 0.00123656 1.22e-06 -8.716e-09 1.5848e-08"/>
         <!-- Part tire_2 -->
         <geom type="mesh" class="visual" pos="-0 0 -0.0393" quat="0.683013 -0.183013 -0.683013 -0.183013" mesh="tire" material="tire_material"/>
         <geom type="mesh" class="collision" pos="-0 0 -0.0393" quat="0.683013 -0.183013 -0.683013 -0.183013" mesh="tire" material="tire_material"/>

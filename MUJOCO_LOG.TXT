@@ -1,2 +1,12 @@
 WARNING Mon Dec 21 13:47:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 18.4960.
 
+WARNING Sun Dec 27 16:41:41 2026: flex 'tire' has sliver triangles (72 of 3664), whose stretching stiffness is too ill-conditioned for single precision (smallest eigenvalue ratio 6.3e-12): forces on them are inaccurate in single precision, as in MuJoCo Warp; remesh to remove them
+Element name 'tire', id 0
+
+WARNING Sun Dec 27 16:41:42 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0040.
+
+WARNING Sun Dec 27 16:42:46 2026: flex 'tire' has sliver triangles (70 of 3664), whose stretching stiffness is too ill-conditioned for single precision (smallest eigenvalue ratio 6.94e-12): forces on them are inaccurate in single precision, as in MuJoCo Warp; remesh to remove them
+Element name 'tire', id 0
+
+WARNING Sun Dec 27 16:42:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0040.
+

@@ -1,0 +1,9 @@
+<sensor>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_accel" site="imu"/>
+
+    <framequat name="imu_quat"
+               objtype="site" objname="imu"/>
+
+    <velocimeter name="imu_vel" site="imu"/>
+</sensor>
